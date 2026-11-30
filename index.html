@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0a2a4a;--card:#fffffff2;--ink:#10243d;--mut:#4b6584;--soft:#e3f1ff;--ac:#0a9396;--ac2:#f77f00;--ok:#1f8a3b;--bad:#d62839}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#0c1f38f2;--ink:#e8f3ff;--mut:#9fb8d6;--soft:#143556}}
+:root[data-theme="dark"]{--card:#0c1f38f2;--ink:#e8f3ff;--mut:#9fb8d6;--soft:#143556}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:#fff;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.8}
+.bg{position:fixed;inset:0;z-index:-1}.bg svg{width:100%;height:100%}
+.spin{animation:sp 50s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(-360deg)}}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+h1{margin:6px 0;font-size:1.9rem;text-align:center}.sub{text-align:center;color:#bfe0ff;margin:0 0 10px}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 6px 24px #0006}
+.card h2,.card h3{margin:.2em 0 .5em;color:var(--ac)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin:4px 2px}
+.btn.o{background:var(--ac2)}.btn.g{background:#5c6b80}.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #9ec9ff;background:var(--soft);color:var(--ink);max-width:100%}
+input[type=number],input.n{width:5em;direction:ltr;text-align:center}
+.ic{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:10px 12px;border-radius:14px;font-weight:700;font-size:.95rem;line-height:1.4}.ic .e{font-size:1.7rem}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.err{color:var(--bad);font-weight:700;min-height:1.6em}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.big button{border:0;border-radius:18px;padding:26px 14px;font:inherit;font-size:1.3rem;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 6px 20px #0005}
+.def{background:var(--soft);border-right:5px solid var(--ac2);padding:10px 14px;border-radius:10px;margin:8px 0}
+.step{background:var(--soft);padding:8px 12px;border-radius:10px;margin:6px 0}
+.pl{width:100%;max-width:380px;background:#fff;border-radius:12px;display:block;margin:8px auto}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #9ec9ff;padding:6px;text-align:center}th{background:var(--soft)}
+td.q{cursor:pointer;background:#fff3d6;color:#7a4a00;font-weight:700}
+.row{margin:8px 0}.opt{display:block;width:100%;text-align:right;margin:6px 0;background:var(--soft);color:var(--ink);border:2px solid #9ec9ff;border-radius:12px;padding:10px;font:inherit;cursor:pointer}.opt.sel{border-color:var(--ac2);background:#ffe8c7;color:#4a2b00;font-weight:800}
+.bar{height:10px;background:#9ec9ff55;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac2)}
+.top{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.good{color:var(--ok);font-weight:800}.badc{color:var(--bad);font-weight:800}
+details{margin:6px 0}summary{cursor:pointer;color:var(--ac2);font-weight:700}
+</style>
+</head>
+<body>
+<div class="bg"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#5aa9ff" stroke-opacity=".2"/></pattern></defs><rect width="800" height="600" fill="url(#g)"/><g stroke="#7cc4ff" stroke-opacity=".4" fill="none" stroke-width="2"><path d="M200 300H760M480 20V580"/><circle cx="480" cy="300" r="150"/><path d="M480 300L586 194M480 300L630 300"/><path d="M570 300A90 90 0 0 0 544 236" stroke="#ffb454"/><g class="spin"><circle cx="130" cy="470" r="80"/><path d="M130 470L190 410M130 470H210"/><circle cx="190" cy="410" r="6" fill="#ffb454"/></g></g><g fill="#9fd0ff" fill-opacity=".4" font-size="24"><text x="30" y="60">د ( و ، ٩٠° )</text><text x="520" y="560">( س ، ص ) ← ( −ص ، س )</text><text x="40" y="330">∠ هـ°</text><text x="560" y="70">π  Δ  √  ∑</text></g></svg></div>
+
+<main class="wrap">
+<section id="gate">
+<h1>📐 مهندسة الرياضيات</h1><p class="sub">الصف التاسع ٤-١ · الدوران في المستوى</p>
+<div class="card"><h2>🔒 أدخل كلمة السر للدخول</h2>
+<input id="pw" type="password" placeholder="كلمة السر" autocomplete="off"> <button class="btn" id="go">دخول</button><div class="err" id="err"></div></div>
+<div class="icons">
+<a class="ic" style="background:#25D366" href="https://wa.me/96569943365" target="_blank" rel="noopener"><span class="e">💬</span><span>للاستفسارات اضغط هنا +٩٦٥٦٩٩٤٣٣٦٥</span></a>
+<a class="ic" style="background:#229ED9" href="https://t.me/+pjyOcLAg1NY3ZTRk" target="_blank" rel="noopener"><span class="e">✈️</span><span>الانضمام إلى التليجرام لمزيد من الملفات</span></a>
+<a class="ic" style="background:#C13584" href="https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><span class="e">📸</span><span>للمزيد من الاختبارات انضم إنستجرام</span></a>
+<a class="ic" style="background:#128C7E" href="https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO" target="_blank" rel="noopener"><span class="e">👥</span><span>الانضمام إلى مجتمع الواتساب</span></a>
+<a class="ic" style="background:#075E54" href="https://wa.me/201023083227" target="_blank" rel="noopener"><span class="e">📞</span><span>اضغط هنا للتواصل واتساب آخر</span></a>
+</div></section>
+
+<section id="home" hidden>
+<h1>📐 مهندسة الرياضيات</h1><p class="sub">الصف التاسع ٤-١ · الدوران في المستوى</p>
+<div class="big"><button style="background:var(--ac)" onclick="openLesson()">📘 شرح تفاعلي</button><button style="background:var(--ac2)" onclick="openQuiz()">📝 الاختبار</button></div>
+<div class="card"><button class="btn g" onclick="$('#teach').hidden=!$('#teach').hidden">🔧 خيارات المعلم</button>
+<div id="teach" hidden><p>تغيير كلمة سر دخول الطلاب (للشرح والاختبار):</p><input id="npw" placeholder="كلمة السر الجديدة"> <button class="btn" onclick="savePw()">حفظ</button><div class="err" id="tmsg"></div></div></div>
+</section>
+
+<section id="lesson" hidden><div class="top"><button class="btn g" onclick="show('home')">⬅ الرئيسية</button></div><h1>📘 شرح تفاعلي</h1><div id="lessonBody"></div></section>
+<section id="quiz" hidden><div class="top"><button class="btn g" onclick="show('home')">⬅ الرئيسية</button></div><h1>📝 اختبار الدوران</h1><div id="quizBody"></div></section>
+</main>
+<script id="cfg" type="application/json">{"pw":"math41"}</script>
+<script>
+const CFG=JSON.parse(document.getElementById('cfg').textContent);
+const $=s=>document.querySelector(s),DG='٠١٢٣٤٥٦٧٨٩';
+const AR=n=>String(n).replace(/\d/g,d=>DG[d]).replace('-','−');
+const norm=s=>String(s).replace(/[٠-٩]/g,d=>DG.indexOf(d)).replace(/[−–]/g,'-').trim();
+const P=(x,y)=>`<bdi dir="ltr">( ${AR(x)} ، ${AR(y)} )</bdi>`;
+const D=d=>`<bdi dir="ltr">${d<0?'−':''}${AR(Math.abs(d))}°</bdi>`;
+const R=d=>`د ( و ، ${D(d)} )`;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const ANG=[90,-90,180,-180,270,-270];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const rot=(p,d)=>{d=((d%360)+360)%360;const[x,y]=p;return d==90?[-y,x]:d==180?[-x,-y]:d==270?[y,-x]:[x,y]};
+const RULE={90:'( −ص ، س )',180:'( −س ، −ص )',270:'( ص ، −س )'};
+const TEL='96569943365';
+
+function show(id){['gate','home','lesson','quiz'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
+function unlock(){try{sessionStorage.setItem('ok',CFG.pw)}catch(e){}show('home')}
+$('#go').onclick=()=>{if(norm($('#pw').value)===norm(CFG.pw))unlock();else $('#err').textContent='كلمة السر غير صحيحة، حاول مرة أخرى'};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#lessonBody').innerHTML='';$('#quizBody').innerHTML='';$('#pw').value='';$('#err').textContent='';
+show('gate');try{if(sessionStorage.getItem('ok')===CFG.pw)unlock()}catch(e){}
+
+/* ---------- رسم المستوى ---------- */
+function shape(pts,col,names){return{pts,col,names}}
+function plane(shapes,max=9){const s=20,c=max*s,W=2*c;let g='';
+for(let i=-max;i<=max;i++){const v=c+i*s;g+=`<path d="M${v} 0V${W}M0 ${v}H${W}" stroke="#b9d8ff" stroke-width=".7"/>`}
+g+=`<path d="M0 ${c}H${W}M${c} 0V${W}" stroke="#35506e" stroke-width="1.7"/><text x="${W-12}" y="${c-5}" font-size="12" fill="#35506e">س</text><text x="${c+5}" y="12" font-size="12" fill="#35506e">ص</text>`;
+shapes.forEach(({pts,col,names})=>{const q=pts.map(([x,y])=>[c+x*s,c-y*s]);
+g+=`<polygon points="${q.join(' ')}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2.5"/>`;
+q.forEach((p,i)=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${col}"/><text x="${p[0]+6}" y="${p[1]-6}" font-size="14" fill="${col}" font-weight="700">${names[i]||''}</text>`})});
+return`<svg class="pl" viewBox="0 0 ${W} ${W}">${g}</svg>`}
+
+/* ---------- الشرح ---------- */
+const EX={};
+function stepEx(id,title,desc,pts,names,d){
+const im=pts.map(p=>rot(p,d)),n2=names.map(n=>n+'َ'),n=((d%360)+360)%360;
+const st=[`القاعدة: ${R(d)} ⟵ <bdi dir="ltr">( س ، ص ) ← ${RULE[n]}</bdi>`+((d<0||d===270)?`<br>ملاحظة: ${R(d)} يكافئ ${R(d<0?d+360:d-360)}`:'')];
+pts.forEach((p,i)=>st.push(`${names[i]} ${P(...p)} ← ${n2[i]} ${P(...im[i])}`));
+EX[id]={st,i:0,plane:plane([shape(pts,'#0077b6',names),shape(im,'#f77f00',n2)])};
+return`<div class="card"><h3>${title}</h3><p>${desc}</p><div id="s_${id}"></div><button class="btn" onclick="nxt('${id}',this)">الخطوة التالية ◀</button></div>`}
+function nxt(id,b){const e=EX[id],box=$('#s_'+id);
+if(e.i<e.st.length)box.insertAdjacentHTML('beforeend',`<div class="step">${e.st[e.i++]}</div>`);
+else{box.insertAdjacentHTML('beforeend',e.plane+'<p>🔵 الشكل الأصلي &nbsp; 🟠 صورته بعد الدوران</p>');b.hidden=true}}
+
+function pg(){const cl=v=>Math.max(-9,Math.min(9,Math.round(+norm(v)||0)));
+const x=cl($('#px').value),y=cl($('#py').value),d=+$('#pd').value,p=[x,y],q=rot(p,d);
+$('#pgo').innerHTML=`<div class="step">${R(d)} : ${P(x,y)} ← ${P(...q)}</div><div class="step">القاعدة: <bdi dir="ltr">( س ، ص ) ← ${RULE[((d%360)+360)%360]}</bdi> ${d<0?` · يكافئ ${R(d+360)}`:d===270?` · يكافئ ${R(-90)}`:''}</div>`+
+plane([shape([[0,0],p],'#0077b6',['','أ']),shape([[0,0],q],'#f77f00',['و','أَ'])])}
+let PR=[];
+function newPr(){PR=[...Array(6)].map(()=>({p:[rnd(-9,9),rnd(-9,9)],d:ANG[rnd(0,5)]}));
+$('#pr').innerHTML=PR.map((t,i)=>`<div class="row">${R(t.d)} ${P(...t.p)} ← <input class="n" id="a${i}" placeholder="س" inputmode="text"> <input class="n" id="b${i}" placeholder="ص" inputmode="text"> <span id="r${i}"></span></div>`).join('')}
+function chkPr(){PR.forEach((t,i)=>{const[x,y]=rot(t.p,t.d),A=$('#a'+i).value,B=$('#b'+i).value;
+$('#r'+i).innerHTML=(A.trim()&&B.trim()&&+norm(A)===x&&+norm(B)===y)?'<span class="good">✅ صحيح</span>':`<span class="badc">❌</span> ${P(x,y)}`})}
+function chk6(){const a=norm($('#v1').value),b=norm($('#v2').value);$('#r6').innerHTML=(a==='1'&&b==='2')?'<span class="good">✅ ممتاز! س = ١ ، ص = ٢</span>':'<span class="badc">❌ حاول مرة أخرى وراجع الحل</span>'}
+
+function openLesson(){show('lesson');if($('#lessonBody').innerHTML)return;
+$('#lessonBody').innerHTML=`
+<div class="card"><h2>١) ما هو الدوران؟</h2>
+<p>الدوران حول نقطة ثابتة <b>م</b> (مركز الدوران) تحويل هندسي يعيّن لكل نقطة <b>أ</b> نقطة <b>أَ</b> بحيث م أ = م أَ ، والزاوية أ م أَ هي <b>زاوية الدوران</b> قياسها هـ° ، ويُكتب د ( م ، هـ° ).</p>
+<div class="def">🔄 <b>موجب</b> إذا كان <b>عكس</b> اتجاه حركة عقارب الساعة<br>↻ <b>سالب</b> إذا كان <b>مع</b> اتجاه حركة عقارب الساعة<br>📍 مركز الدوران <b>نقطة صامدة</b> (صورتها نفسها)</div>
+<p>مثال: د ( م ، ${D(30)} ) دوران حول م بزاوية ${D(30)} <b>عكس</b> اتجاه الساعة ، و د ( م ، ${D(-150)} ) دوران بزاوية ${D(150)} <b>مع</b> اتجاه الساعة.</p></div>
+
+<div class="card"><h2>٢) جرّب بنفسك</h2><p>غيّر النقطة والزاوية وشاهد صورتها (المركز و = نقطة الأصل):</p>
+س <input type="number" id="px" value="4" min="-9" max="9" oninput="pg()"> ص <input type="number" id="py" value="2" min="-9" max="9" oninput="pg()">
+<select id="pd" onchange="pg()">${ANG.map(a=>`<option value="${a}">${a<0?'−':''}${AR(Math.abs(a))}°</option>`).join('')}</select><div id="pgo"></div></div>
+
+<div class="card"><h2>٣) قواعد الدوران حول نقطة الأصل</h2><table>
+<tr><th>الدوران</th><th>( س ، ص ) ←</th><th>الاسم</th></tr>
+<tr><td>${R(-90)} = ${R(270)}</td><td>${RULE[270]}</td><td>ربع دورة</td></tr>
+<tr><td>${R(90)} = ${R(-270)}</td><td>${RULE[90]}</td><td>ربع دورة</td></tr>
+<tr><td>${R(180)} = ${R(-180)}</td><td>${RULE[180]}</td><td>نصف دورة</td></tr></table>
+<p>💡 دوران ${D(360)} يعطي الشكل نفسه تماما.</p></div>
+
+<div class="card"><h2>٤) خواص الدوران</h2><p>يحافظ على: الاستقامة ، البينية ، قياسات الزوايا ، التوازي ، الأبعاد (أطوال الأضلاع) ، والاتجاه الدوراني. أي أن الصورة تطابق الشكل الأصلي.</p></div>
+
+<h2 style="color:#fff">٥) أمثلة محلولة بخطوات</h2>
+${stepEx('e1','مثال ١','ارسم المثلث أ ب و : أ '+P(6,3)+' ، ب '+P(3,7)+' ، و '+P(0,0)+' ثم صورته بدوران حول نقطة الأصل بزاوية '+D(90)+' مع اتجاه حركة عقارب الساعة.',[[6,3],[3,7],[0,0]],['أ','ب','و'],-90)}
+${stepEx('e2','مثال ٢','المثلث ل م ن : ل '+P(-3,0)+' ، م '+P(4,5)+' ، ن '+P(-5,2)+' ، صورته بدوران '+D(180)+' عكس اتجاه الساعة.',[[-3,0],[4,5],[-5,2]],['ل','م','ن'],180)}
+${stepEx('e3','مثال ٣','المربع أ ب جـ هـ : أ '+P(1,1)+' ، ب '+P(1,5)+' ، جـ '+P(5,5)+' ، هـ '+P(5,1)+' تحت تأثير '+R(-270)+'.',[[1,1],[1,5],[5,5],[5,1]],['أ','ب','جـ','هـ'],-270)}
+
+<div class="card"><h3>مثال ٤ : جدول الصور (اضغط على الخانة لتظهر الإجابة)</h3>
+<p>المثلث أ ${P(-2,5)} ، ب ${P(-6,5)} ، جـ ${P(-4,1)}</p>
+<table><tr><th>الدوران</th><th>أَ</th><th>بَ</th><th>جـَ</th></tr>
+${[-90,-180,90].map(d=>`<tr><th>${R(d)}</th>${[[-2,5],[-6,5],[-4,1]].map(p=>`<td class="q" data-v="${rot(p,d)}">؟</td>`).join('')}</tr>`).join('')}</table></div>
+
+<div class="card"><h3>مثال ٥ : هل ${R(120)} يكافئ ${R(-240)} ؟</h3>
+<details><summary>أظهر الحل</summary><div class="step">نعم ✅ لأن ${D(120)} − ${D(360)} = ${D(-240)} ، فالدورانان ينقلان كل نقطة إلى المكان نفسه.</div></details></div>
+
+<div class="card"><h3>مثال ٦ : إيجاد س ، ص</h3>
+<p>إذا كانت صورة النقطة ${P(3,2)} تحت تأثير ${R(-90)} هي ( س + ١ ، ص − ٥ ) فما قيمة س و ص ؟</p>
+س = <input class="n" id="v1"> ص = <input class="n" id="v2"> <button class="btn" onclick="chk6()">تحقق</button> <span id="r6"></span>
+<details><summary>أظهر الحل</summary><div class="step">القاعدة <bdi dir="ltr">( س ، ص ) ← ( ص ، −س )</bdi> : ${P(3,2)} ← ${P(2,-3)}<br>س + ١ = ٢ ⟸ س = ١<br>ص − ٥ = ${AR(-3)} ⟸ ص = ٢</div></details></div>
+
+<div class="card"><h2>🎲 مولّد المسائل</h2><p>اختر نوع المسألة واضغط الزر لتحصل على مسألة جديدة بأرقام مختلفة في كل مرة:</p>
+<select id="gt"><option value="any">عشوائي (كل الأفكار)</option><option value="shape">رسم شكل وصورته</option><option value="pt">صورة نقطة</option><option value="pre">إيجاد النقطة الأصلية</option><option value="xy">إيجاد س ، ص</option><option value="eq">تكافؤ الدورانات</option></select> <button class="btn o" onclick="genProb()">مسألة جديدة 🎲</button><div id="gp"></div></div>
+
+<div class="card"><h2>٦) تدرّب (أرقام عشوائية جديدة)</h2><p>اكتب صورة كل نقطة تحت تأثير الدوران حول نقطة الأصل:</p><div id="pr"></div>
+<button class="btn" onclick="chkPr()">تحقق من الإجابات</button> <button class="btn o" onclick="newPr()">تمرين جديد 🔁</button></div>`;
+$('#lessonBody').onclick=e=>{const t=e.target;if(t.classList.contains('q')){const[x,y]=t.dataset.v.split(',').map(Number);t.innerHTML=P(x,y);t.classList.remove('q')}};
+pg();newPr();genProb()}
+
+/* ---------- مولّد المسائل ---------- */
+function genProb(){const sel=$('#gt').value,ty=['shape','pt','pre','xy','eq'],t=sel==='any'?ty[rnd(0,4)]:sel,d=ANG[rnd(0,5)];let q='',sol='';
+const rule=`القاعدة: ${R(d)} ⟵ <bdi dir="ltr">( س ، ص ) ← ${RULE[((d%360)+360)%360]}</bdi>`+((d<0||d===270)?`<br>ملاحظة: يكافئ ${R(d<0?d+360:d-360)}`:'');
+if(t==='shape'){const tri=rnd(0,1),nm=['أ','ب','جـ','هـ'].slice(0,tri?3:4);let pts;
+if(tri){do{pts=[0,1,2].map(()=>[rnd(-8,8),rnd(-8,8)])}while(((pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]))===0)}
+else{const a=rnd(-7,-1),b=rnd(-7,-1),w=rnd(2,6),h=rnd(2,6);pts=[[a,b],[a,b+h],[a+w,b+h],[a+w,b]]}
+const im=pts.map(p=>rot(p,d)),n2=nm.map(x=>x+'َ');
+q=`ارسم ${tri?'المثلث':'المستطيل'} ${nm.join(' ')} الذي رؤوسه: ${pts.map((p,i)=>nm[i]+' '+P(...p)).join(' ، ')} ثم ارسم صورته تحت تأثير ${R(d)} حيث (و) نقطة الأصل.`;
+sol=`<div class="step">${rule}</div>`+pts.map((p,i)=>`<div class="step">${nm[i]} ${P(...p)} ← ${n2[i]} ${P(...im[i])}</div>`).join('')+plane([shape(pts,'#0077b6',nm),shape(im,'#f77f00',n2)])}
+else if(t==='pt'){const p=[rnd(-9,9),rnd(-9,9)],r=rot(p,d);q=`أوجد صورة النقطة ${P(...p)} تحت تأثير ${R(d)} حيث (و) نقطة الأصل.`;sol=`<div class="step">${rule}</div><div class="step">${P(...p)} ← ${P(...r)}</div>`}
+else if(t==='pre'){const b=[rnd(-9,9),rnd(-9,9)],a=rot(b,-d);q=`إذا كانت صورة النقطة أ تحت تأثير ${R(d)} هي ${P(...b)} فأوجد إحداثيات النقطة أ.`;sol=`<div class="step">نعكس الدوران: نستخدم ${R(-d)}</div><div class="step">أ = ${P(...a)}</div>`}
+else if(t==='xy'){const p=[rnd(-6,6),rnd(-6,6)],dd=[90,-90,270,-270][rnd(0,3)],[a,b]=rot(p,dd),k=rnd(1,5),m=rnd(1,5);q=`إذا كانت صورة النقطة ${P(...p)} تحت تأثير ${R(dd)} هي ( س + ${AR(k)} ، ص − ${AR(m)} ) فأوجد قيمة س ، ص.`;sol=`<div class="step">${P(...p)} ← ${P(a,b)}</div><div class="step">س + ${AR(k)} = ${AR(a)} ⟸ س = ${AR(a-k)}<br>ص − ${AR(m)} = ${AR(b)} ⟸ ص = ${AR(b+m)}</div>`}
+else{const d1=rnd(1,11)*30*(rnd(0,1)?1:-1),ok=rnd(0,1),d2=(d1>0?d1-360:d1+360)+(ok?0:(rnd(0,1)?30:-30));q=`هل ${R(d1)} يكافئ ${R(d2)} ؟ فسّر إجابتك.`;sol=`<div class="step">${D(d1)} ${d1>0?'−':'+'} ${D(360)} = ${D(d1>0?d1-360:d1+360)}</div><div class="step">${ok?'نعم ✅ الدورانان متكافئان':'لا ❌ الدورانان غير متكافئين'}</div>`}
+$('#gp').innerHTML=`<div class="step">${q}</div><details><summary>أظهر الحل</summary>${sol}</details>`}
+
+/* ---------- الاختبار ---------- */
+const PROPS=[['الدوران يحافظ على أطوال الأضلاع',1],['الدوران يغيّر قياسات الزوايا',0],['مركز الدوران نقطة صامدة',1],['صورة أي شكل بدوران ٣٦٠° هي الشكل نفسه',1],['الدوران يحافظ على التوازي',1],['الدوران بزاوية موجبة يكون مع اتجاه حركة عقارب الساعة',0],['د ( و ، ١٨٠° ) يكافئ د ( و ، −١٨٠° )',1],['الدوران يغيّر البعد بين أي نقطتين',0]];
+function mcq(q,right,wrongs){const o=shuffle([right,...wrongs.filter((w,i)=>w!==right&&wrongs.indexOf(w)===i).slice(0,3)]);return{q,o,a:o.indexOf(right)}}
+function gp(){let x,y;do{x=rnd(-9,9);y=rnd(-9,9)}while(!x||!y||Math.abs(x)===Math.abs(y));return[x,y]}
+function imgOpts(p,right){const[x,y]=p;return shuffle([rot(p,90),rot(p,180),rot(p,270),[x,-y],[y,x]].map(v=>P(...v)).filter(v=>v!==right))}
+function qT1(){const p=gp(),d=ANG[rnd(0,5)],r=P(...rot(p,d));return mcq(`صورة النقطة ${P(...p)} تحت تأثير ${R(d)} حيث (و) نقطة الأصل هي:`,r,imgOpts(p,r))}
+function qT6(){const b=gp(),d=ANG[rnd(0,5)],r=P(...rot(b,-d));return mcq(`إذا كانت صورة النقطة أ تحت تأثير ${R(d)} هي ${P(...b)} فإن إحداثيات النقطة أ هي:`,r,imgOpts(b,r))}
+function qT2(){const d=[90,-90,180,-180,270,-270][rnd(0,5)],c=d<0?d+360:d-360,w=ANG.filter(a=>((a-c)%360+360)%360!==0);return mcq(`الدوران ${R(d)} يكافئ الدوران:`,R(c),shuffle(w).map(R))}
+function qT3(){const m=rnd(0,1),a=[90,180,270][rnd(0,2)],d=m?-a:a;return mcq(`الدوران حول نقطة بزاوية ${D(a)} ${m?'مع':'عكس'} اتجاه حركة عقارب الساعة يُرمز له بـ:`,R(d),[R(-d),R(d>0?d-360:d+360),R(a===180?90:180)].map(x=>x))}
+function qT4(){const p=gp(),d=[90,-90,270,-270][rnd(0,3)],[a,b]=rot(p,d),k=rnd(1,5),m=rnd(1,5),r=`س = ${AR(a-k)} ، ص = ${AR(b+m)}`.replace(/-/g,'−');
+const w=[[a+k,b-m],[a-k,b-m],[a+k,b+m],[b-k,a+m]].map(v=>`س = ${AR(v[0])} ، ص = ${AR(v[1])}`);
+return mcq(`إذا كانت صورة النقطة ${P(...p)} تحت تأثير ${R(d)} هي ( س + ${AR(k)} ، ص − ${AR(m)} ) فإن:`,r,w)}
+function qT5(){const[s,v]=PROPS[rnd(0,PROPS.length-1)];return{q:`حدد صحة العبارة: «${s}»`,o:['صحيحة','خاطئة'],a:v?0:1}}
+let QZ=null;
+function openQuiz(){show('quiz');if(!QZ)quizStart()}
+function quizStart(){QZ=null;$('#quizBody').innerHTML=`<div class="card"><h2>قبل أن تبدأ</h2><p>اكتب اسمك الكامل (إجباري) — ١٠ أسئلة بأرقام مختلفة في كل مرة.</p>
+<input id="sn" placeholder="اسم الطالب" style="width:100%" oninput="chkName()"><div class="row"><label><input type="checkbox" id="sc" onchange="chkName()"> أؤكد أن هذا اسمي الصحيح</label></div>
+<button class="btn o" id="sb" disabled onclick="begin()">ابدأ الاختبار ▶</button></div>`}
+function chkName(){$('#sb').disabled=!($('#sn').value.trim().length>=3&&$('#sc').checked)}
+function begin(){const name=$('#sn').value.trim();if(name.length<3||!$('#sc').checked)return;
+const Q=[qT1(),qT1(),qT1(),qT6(),qT2(),qT3(),qT4(),qT5(),qT1(),qT6()];QZ={name,Q,i:0,ans:Q.map(()=>-1)};ask()}
+function ask(){const{Q,i,ans}=QZ,q=Q[i];const box=$('#quizBody');
+box.innerHTML=`<div class="card"><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p>السؤال ${AR(i+1)} من ${AR(Q.length)}</p><h3 style="color:var(--ink)">${q.q}</h3>
+${q.o.map((o,k)=>`<button class="opt${ans[i]===k?' sel':''}" onclick="pick(${k})">${o}</button>`).join('')}
+<button class="btn" id="nx" ${ans[i]<0?'disabled':''} onclick="nextQ()">${i===Q.length-1?'إنهاء الاختبار ✔':'التالي ◀'}</button></div>`}
+function pick(k){QZ.ans[QZ.i]=k;ask()}
+function nextQ(){if(QZ.i<QZ.Q.length-1){QZ.i++;ask()}else finish()}
+function finish(){const{Q,ans,name}=QZ;const sc=Q.filter((q,i)=>ans[i]===q.a).length,pc=Math.round(sc/Q.length*100);
+const msg=pc>=90?'ممتاز 🌟':pc>=70?'جيد جدا 👏':pc>=50?'جيد 👍':'راجع الشرح وحاول مرة أخرى 💪';
+const text=`الاسم: ${name}\nالصف التاسع ٤-١ - اختبار الدوران في المستوى\nالنتيجة: ${AR(sc)} من ${AR(Q.length)} (${AR(pc)}٪)`;
+$('#quizBody').innerHTML=`<div class="card"><h2>النتيجة</h2><p><b id="rn"></b></p><h1 style="color:var(--ac2)">${AR(sc)} / ${AR(Q.length)}</h1><p>${AR(pc)}٪ — ${msg}</p>
+<a class="btn" style="display:inline-block;text-decoration:none;background:#25D366" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent(text)}">📤 إرسال نتيجتي للمعلم واتساب</a>
+<button class="btn o" onclick="quizStart()">اختبار جديد 🔁</button></div>
+<div class="card"><h3>مراجعة الإجابات</h3>${Q.map((q,i)=>`<div class="step">${AR(i+1)}) ${q.q}<br>${ans[i]===q.a?`<span class="good">✅ ${q.o[q.a]}</span>`:`<span class="badc">❌ إجابتك: ${ans[i]>=0?q.o[ans[i]]:'—'}</span><br><span class="good">الصحيح: ${q.o[q.a]}</span>`}</div>`).join('')}</div>`;
+$('#rn').textContent='الطالب: '+name}
+
+/* ---------- المعلم ---------- */
+async function savePw(){const v=$('#npw').value.trim(),m=$('#tmsg');if(v.length<3){m.textContent='اكتب كلمة سر من ٣ أحرف على الأقل';return}
+try{const u=await claude.use('user'),a=await claude.use('artifact');
+if(!u||!(await u.isOwner())){m.textContent='هذا الخيار للمعلم فقط (افتح الصفحة من حسابك صاحب الصفحة)';return}
+if(!a){m.textContent='الحفظ غير متاح حاليا';return}
+const h='<!doctype html>\n'+document.documentElement.outerHTML.replace(/(<script id="cfg" type="application\/json">)[^<]*(<\/script>)/,(_,s,e)=>s+JSON.stringify({pw:v}).replace(/</g,'\\u003c')+e);
+m.textContent='جاري الحفظ...';await a.publish(h)}catch(e){m.textContent='ما تم الحفظ: '+((e&&e.message)||e)}}
+</script>
+</body>
+</html>
